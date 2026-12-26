@@ -2,6 +2,12 @@
 
 All notable changes to ForgeLingo are documented here.
 
+## [Unreleased]
+
+### Added
+
+- `AGENTS.md`: guide for AI coding agents covering architecture, load order, placeholder protocol, UI-string/localization sync rules, extension tasks and testing workflow.
+
 ## [2.3.0] — 2026-12-26
 
 ### Added
