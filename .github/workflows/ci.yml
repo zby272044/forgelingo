@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax check JavaScript files
+        run: |
+          for f in languages.js ui-strings.js ui-locales.js background.js content.js options.js; do
+            node --check "$f"
+          done
+
+      - name: Validate manifest and referenced files
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+          if (manifest.manifest_version !== 3) throw new Error('manifest_version must be 3');
+
+          const refs = [
+            manifest.background && manifest.background.service_worker,
+            manifest.options_ui && manifest.options_ui.page,
+            ...(manifest.content_scripts || []).flatMap((cs) => [...(cs.js || []), ...(cs.css || [])]),
+            ...Object.values(manifest.icons || {}),
+            ...Object.values((manifest.action || {}).default_icon || {})
+          ].filter(Boolean);
+
+          for (const ref of refs) {
+            if (!fs.existsSync(path.resolve(ref))) throw new Error('Missing file referenced by manifest: ' + ref);
+          }
+
+          for (const key of ['languages.js', 'ui-strings.js', 'ui-locales.js']) {
+            if (!fs.existsSync(key)) throw new Error('Missing shared file: ' + key);
+          }
+
+          if (manifest.name.includes('sk-')) throw new Error('Suspicious API key in manifest');
+          console.log('manifest ok:', manifest.name, manifest.version, 'files:', refs.length);
+          NODE
+
+      - name: Check for accidental secrets
+        run: |
+          if grep -RInE "sk-[A-Za-z0-9]{20,}" --exclude-dir=.git --exclude=README.md --exclude=README.en.md .; then
+            echo "Potential API key found in repository files"
+            exit 1
+          fi

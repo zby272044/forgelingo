@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Packaging / local test artifacts
+*.zip
+*.crx
+*.pem
+node_modules/
+.env
+.env.*
+dist/
+build/
+tmp/
+*.log

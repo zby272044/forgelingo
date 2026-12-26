@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForgeLingo · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img src="icons/icon48.png" width="48" height="48" alt="">
+      <div>
+        <h1 data-i18n="opt.heading">ForgeLingo — Git 网站自动翻译</h1>
+        <p class="sub" data-i18n="opt.subheading">自动翻译 Git 网站的 README、Releases、仓库简介和搜索简介。</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="row">
+        <div class="row-text">
+          <b data-i18n="opt.enable">启用自动翻译</b>
+          <span data-i18n="opt.enableDesc">关闭后页面保持原文。</span>
+        </div>
+        <input type="checkbox" id="enabled" class="switch">
+      </label>
+      <label class="row">
+        <div class="row-text">
+          <b data-i18n="opt.showFab">显示右上角悬浮开关</b>
+          <span data-i18n="opt.showFabDesc">隐藏后仍可在这里开关翻译。</span>
+        </div>
+        <input type="checkbox" id="showFab" class="switch">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="opt.sitesTitle">翻译站点</h2>
+
+      <label class="row">
+        <div class="row-text">
+          <b data-i18n="opt.allSites">在所有网站启用</b>
+          <span data-i18n="opt.allSitesDesc">需要授予所有网站权限。</span>
+        </div>
+        <input type="checkbox" id="translateAllSites" class="switch">
+      </label>
+
+      <label class="field field-top">
+        <span data-i18n="opt.sitesList">站点列表</span>
+        <textarea id="sites" rows="9" spellcheck="false" placeholder="github.com&#10;gitlab.com&#10;git.example.com&#10;*.example.org"></textarea>
+      </label>
+
+      <p class="hint" data-i18n="opt.sitesHint">每行一个域名，支持 *.example.com 通配符，# 开头为注释。自定义站点需保存并授权，修改后刷新页面。</p>
+
+      <div class="actions">
+        <button id="grantSites" class="btn primary" type="button" data-i18n="opt.grant">保存并授权站点</button>
+        <span id="sitePermState" class="saved"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="opt.settingsTitle">翻译设置</h2>
+
+      <label class="field">
+        <span data-i18n="opt.target">目标语言</span>
+        <select id="target">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.scope">翻译范围</span>
+        <select id="scope">
+          <option value="target" data-i18n="opt.scopeTarget">只翻译 README、Releases、仓库简介与搜索结果简介</option>
+          <option value="all" data-i18n="opt.scopeAll">翻译页面上的所有 Markdown（含 Issue、Wiki）</option>
+          <option value="full" data-i18n="opt.scopeFull">翻译网页上的所有文字（整页，含导航、按钮、标题与名称）</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.provider">翻译服务</span>
+        <select id="provider">
+          <option value="auto" data-i18n="opt.provAuto">自动（AI → 内置模型 → Google → MyMemory → Bing）</option>
+          <option value="openai" data-i18n="opt.provOpenai">OpenAI 兼容接口（需 API Key）</option>
+          <option value="builtin" data-i18n="opt.provBuiltin">浏览器内置翻译模型</option>
+          <option value="google" data-i18n="opt.provGoogle">Google 翻译接口</option>
+          <option value="mymemory" data-i18n="opt.provMymemory">MyMemory 翻译接口</option>
+          <option value="bing" data-i18n="opt.provBing">Bing 翻译接口</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.aiBaseUrl">AI 接口地址</span>
+        <input type="url" id="aiBaseUrl" placeholder="https://token.sensenova.cn/v1" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.aiKey">API Key</span>
+        <input type="password" id="aiApiKey" placeholder="sk-…" autocomplete="off" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.aiModel">AI 模型</span>
+        <input type="text" id="aiModel" placeholder="sensenova-6.9-flash" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span data-i18n="opt.email">MyMemory 邮箱</span>
+        <input type="email" id="myMemoryEmail" placeholder="name@example.com" spellcheck="false">
+      </label>
+
+      <p class="hint" data-i18n="opt.settingsHint">代码块与源码不翻译；仓库名、用户名、作者名不翻译。API Key 只保存在本机。</p>
+      <p class="hint mono-hint">https://token.sensenova.cn/v1 · sensenova-6.9-flash · https://api.deepseek.com/v1 · http://127.0.0.1:11434/v1</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="opt.testTitle">测试与维护</h2>
+      <div class="test-row">
+        <input type="text" id="testText" value="Hello world. This is a translation test." spellcheck="false">
+        <button id="testBtn" class="btn primary" type="button" data-i18n="opt.testBtn">测试翻译</button>
+      </div>
+      <p id="testOut" class="test-out" hidden></p>
+
+      <div class="actions">
+        <button id="clearCache" class="btn" type="button" data-i18n="opt.clear">清除所有标签页的翻译缓存</button>
+        <span id="saved" class="saved" data-i18n="opt.saved">已保存</span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p data-i18n="opt.footer1">网络翻译会把你选择的页面文字发送给对应翻译服务；内置模型在本地运行。</p>
+      <p data-i18n="opt.footer2">API Key 与邮箱只保存在本机浏览器。</p>
+    </footer>
+  </main>
+
+  <script src="languages.js"></script>
+  <script src="ui-strings.js"></script>
+  <script src="ui-locales.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "ForgeLingo — Git 网站自动翻译",
+  "version": "2.3.0",
+  "description": "自动翻译 GitHub、GitLab、Gitea/Forgejo、Codeberg、Gitee 等 Git 网站的 README、Releases、仓库简介与搜索结果；支持 20 种目标语言与自定义站点，不翻译仓库名和作者名。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://gitlab.com/*",
+    "https://codeberg.org/*",
+    "https://bitbucket.org/*",
+    "https://gitee.com/*",
+    "https://git.sr.ht/*",
+    "https://git.gtahub.st/*",
+    "https://*.gtahub.st/*",
+    "https://gtahub.pk/*",
+    "https://*.gtahub.pk/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://www.bing.com/*",
+    "https://cn.bing.com/*",
+    "https://token.sensenova.cn/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*",
+        "https://gitlab.com/*",
+        "https://codeberg.org/*",
+        "https://bitbucket.org/*",
+        "https://gitee.com/*",
+        "https://git.sr.ht/*",
+        "https://git.gtahub.st/*",
+        "https://*.gtahub.st/*",
+        "https://gtahub.pk/*",
+        "https://*.gtahub.pk/*"
+      ],
+      "js": ["languages.js", "ui-strings.js", "ui-locales.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "ForgeLingo 设置",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}
