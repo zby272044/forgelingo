@@ -147,7 +147,6 @@ gtahub-auto-translate/
 ├─ options.html/css/js  # 设置页：站点授权、目标语言、翻译范围、翻译服务、测试、清缓存
 ├─ icons/               # 16 / 32 / 48 / 128 图标
 ├─ docs/                # banner.svg 与设置页截图
-├─ .github/workflows/   # CI：JS 语法检查、manifest 文件校验、密钥扫描
 ├─ LICENSE              # MIT
 ├─ PRIVACY.md / CHANGELOG.md
 ├─ README.md / README.en.md
@@ -166,7 +165,7 @@ node --check content.js
 node --check options.js
 ```
 
-然后在扩展管理页点击“重新加载”，刷新目标页面进行验证。仓库内置 GitHub Actions（`.github/workflows/ci.yml`）会在 push / PR 时执行同样的语法检查、manifest 引用检查和 API Key 泄漏扫描。
+然后在扩展管理页点击“重新加载”，刷新目标页面进行验证。提交前请确认没有把个人 API Key 写入任何源码文件。
 
 ## 已知限制
 
